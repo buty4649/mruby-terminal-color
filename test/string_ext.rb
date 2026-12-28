@@ -41,6 +41,9 @@ assert('String#color') do
 
   assert_equal "\e[31;41;1mhello\e[m", 'hello'.color(:red, :red, :bold), 'red, background red, bold'
 
+  assert_equal "\e[38;5;255mhello\e[m", 'hello'.color('255'), '8bit foreground color string'
+  assert_equal "\e[48;5;42mhello\e[m", 'hello'.color(nil, '42'), '8bit background color string'
+
   assert_equal "\e[31mhello\e[m", 'hello'.red, 'red'
   assert_equal "\e[32mhello\e[m", 'hello'.green, 'green method'
   assert_equal "\e[33mhello\e[m", 'hello'.yellow, 'yellow method'

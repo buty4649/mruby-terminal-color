@@ -14,6 +14,12 @@ assert('TerminalColor.valid?') do
   assert_false TerminalColor.valid?(-1), 'invalid 8bit color(-1)'
   assert_false TerminalColor.valid?(256), 'invalid 8bit color(256)'
 
+  assert_true TerminalColor.valid?('0'), '8bit color string(0)'
+  assert_true TerminalColor.valid?('255'), '8bit color string(255)'
+  assert_false TerminalColor.valid?('-1'), 'invalid 8bit color string(-1)'
+  assert_false TerminalColor.valid?('256'), 'invalid 8bit color string(256)'
+  assert_false TerminalColor.valid?('2SS'), 'invalid 8bit color string(2SS)'
+
   assert_true TerminalColor.valid?('#f0f0f0'), '24bit color(#f0f0f0)'
   assert_false TerminalColor.valid?('f0f0f0'), 'invalid 24bit color(f0f0f0)'
   assert_false TerminalColor.valid?('#fff'), 'invalid 24bit color(#fff)'
