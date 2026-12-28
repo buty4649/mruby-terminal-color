@@ -48,7 +48,7 @@ mrb_value color_code_8bit(mrb_state *mrb, mrb_value color, mrb_bool badcheck)
             return mrb_nil_value();
         }
         const char *s = RSTRING_PTR(color);
-        for (mrb_int i; i < len; i++)
+        for (mrb_int i = 0; i < len; i++)
         {
             if (!isdigit(s[i]))
             {
